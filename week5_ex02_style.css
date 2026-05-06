@@ -1,0 +1,93 @@
+
+body {font-family: Arial;margin: 0; padding: 20px;  background-color: #f4f4f4;}
+
+/* FILTER BUTTONS (Flexbox) */
+.filters {  display: flex;  gap: 10px;  margin-bottom: 20px;}
+
+.filters button {
+    padding: 10px 15px;
+    border: none;
+    background-color: gray;
+    color: white;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.filters button:hover {
+    background-color: black;
+}
+
+.filters .active {
+    background-color: blue;
+}
+
+/* GALLERY (Grid) */
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr); /* Desktop */
+    gap: 15px;
+}
+
+/* CARD (Grid inside) */
+.card {
+    background: white;
+    border-radius: 10px;
+    overflow: hidden;
+    position: relative;
+    transition: transform 0.3s;
+}
+
+.card:hover {
+    transform: scale(1.05);
+}
+
+.card img {
+    width: 100%;
+    display: block;
+}
+
+/* CARD CONTENT */
+.info {
+    padding: 10px;
+}
+
+.tag {
+    color: gray;
+    font-size: 14px;
+}
+
+/* OVERLAY */
+.overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0,0,0,0.7);
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    transition: 0.3s;
+}
+
+.card:hover .overlay {
+    opacity: 1;
+}
+
+/* RESPONSIVE DESIGN */
+
+/* Tablet */
+@media (max-width: 768px) {
+    .gallery {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+    .gallery {
+        grid-template-columns: 1fr;
+    }
+}
