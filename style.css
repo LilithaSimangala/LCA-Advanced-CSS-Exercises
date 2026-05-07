@@ -1,0 +1,246 @@
+body {
+    margin: 0;
+    font-family: Arial;
+    background: #f4f4f4;
+}
+
+/* NAVIGATION */
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    background: black;
+    color: white;
+
+    padding: 15px 30px;
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+    gap: 20px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+
+    transition: color 0.3s;
+}
+
+nav a:hover {
+    color: cyan;
+}
+
+/* HERO SECTION */
+
+.hero {
+    height: 300px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    color: white;
+    text-align: center;
+
+    background: linear-gradient(45deg, blue, purple);
+
+    animation: backgroundMove 5s infinite alternate;
+}
+
+/* BACKGROUND ANIMATION */
+
+@keyframes backgroundMove {
+
+    from {
+        background-position: left;
+    }
+
+    to {
+        background-position: right;
+    }
+}
+
+/* CTA BUTTON */
+
+.cta-btn {
+    padding: 12px 25px;
+
+    border: none;
+
+    background: orange;
+    color: white;
+
+    cursor: pointer;
+
+    animation: pulse 1s infinite;
+}
+
+/* PULSE ANIMATION */
+
+@keyframes pulse {
+
+    0% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.1);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+/* LOADING SPINNER */
+
+.spinner {
+    width: 60px;
+    height: 60px;
+
+    border: 6px solid lightgray;
+    border-top: 6px solid blue;
+
+    border-radius: 50%;
+
+    margin: 30px auto;
+
+    animation: spin 1s linear infinite;
+}
+
+/* SPINNER ANIMATION */
+
+@keyframes spin {
+
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* PRODUCTS SECTION */
+
+.products {
+    display: grid;
+
+    grid-template-columns: repeat(3, 1fr);
+
+    gap: 20px;
+
+    padding: 30px;
+}
+
+/* PRODUCT CARD */
+
+.card {
+    background: white;
+
+    padding: 20px;
+
+    border-radius: 10px;
+
+    text-align: center;
+
+    transition: transform 0.3s, opacity 0.3s;
+
+    animation: slideIn 1s forwards;
+}
+
+/* SEQUENCE EFFECTS */
+
+.card:nth-child(1) {
+    animation-delay: 0.2s;
+}
+
+.card:nth-child(2) {
+    animation-delay: 0.4s;
+}
+
+.card:nth-child(3) {
+    animation-delay: 0.6s;
+}
+
+/* SLIDE ANIMATION */
+
+@keyframes slideIn {
+
+    from {
+        transform: translateY(50px);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+/* CARD HOVER */
+
+.card:hover {
+    transform: scale(1.05);
+}
+
+/* IMAGE */
+
+.card img {
+    width: 100%;
+}
+
+/* ICON ROTATION */
+
+.icon {
+    font-size: 40px;
+
+    transition: transform 0.5s;
+
+    transform-origin: center;
+}
+
+.card:hover .icon {
+    transform: rotate(360deg);
+}
+
+/* BUTTON */
+
+.card button {
+    padding: 10px 15px;
+
+    border: none;
+
+    background: blue;
+    color: white;
+
+    cursor: pointer;
+
+    transition: background 0.3s;
+}
+
+.card button:hover 
+{background: darkblue;
+
+animation-play-state: paused;
+}
+
+/* SKEW ELEMENT */
+
+.card::before
+ {
+    content: "";
+
+    display: block;
+
+    height: 5px;
+
+    background: red;
+
+    transform: skew(-20deg);
+}
